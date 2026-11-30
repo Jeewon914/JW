@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>메일 회신 D-day</title>
+<title>TO DO LIST</title>
 <style>
   :root{--bg:#f6f4ef;--card:#fff;--ink:#1c1b19;--sub:#6f6a61;--line:#e4dfd5;--red:#c8372d;--amber:#b7791f;--green:#2f6f4f;--chip:#efeae0}
   @media (prefers-color-scheme:dark){:root{--bg:#161513;--card:#201f1c;--ink:#f1eee7;--sub:#a39d91;--line:#34322d;--red:#ef6b60;--amber:#e0a94a;--green:#6fbf95;--chip:#2b2925}}
@@ -58,14 +58,25 @@
   .camp td{padding:7px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
   .camp td.d{font-weight:700;white-space:nowrap}
   .stale{background:var(--red);color:#fff;border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:16px;display:none}
+  .tdf{display:flex;gap:8px;margin-bottom:10px}
+  .tdf input{flex:1;min-width:0;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+  .tdf button{font:inherit;font-weight:700;padding:0 16px;border:0;border-radius:12px;background:var(--ink);color:var(--bg)}
+  .card.td .body{flex:1;min-width:0}
+  .okb{flex:0 0 auto;font:inherit;font-weight:800;font-size:14px;min-width:52px;min-height:40px;border:1.5px solid var(--line);border-radius:10px;background:transparent;color:var(--sub)}
+  .card.td.ok .okb{background:var(--green);border-color:var(--green);color:#fff}
+  .card.td.ok .title{text-decoration:line-through;color:var(--sub)}
+  .delb{flex:0 0 auto;font:inherit;font-size:13px;border:0;background:transparent;color:var(--sub);text-decoration:underline;padding:8px 4px}
 </style>
 </head>
 <body>
 <main>
-  <h1>메일 회신 D-day</h1>
+  <h1>TO DO LIST</h1>
   <div class="meta" id="meta">불러오는 중…</div>
   <div class="stale" id="stale"></div>
   <div class="tabs" id="tabs"></div>
+  <div id="today"><div class="bh">TODAY</div>
+  <form class="tdf" id="tdf"><input id="tdi" maxlength="120" placeholder="오늘 할 일을 입력하십시오" autocomplete="off"><button type="submit">추가</button></form>
+  <div id="tdl"></div><div class="hint">끝낸 일은 OK를 눌러 주십시오. 직접 추가한 할 일과 OK 표시는 이 기기에 저장됩니다.</div></div>
   <div id="brands"></div>
   <div id="collab"><div class="bh">협업·협찬</div>
   <h2>인플루언서 협업</h2><div id="inf"></div>
@@ -85,7 +96,7 @@ function dday(iso){if(!iso)return{label:'—',cls:'none',n:1e9};const now=new Da
   if(t<now)return{label:'마감',cls:'past',n:1e8};
   return{label:n===0?'D-DAY':`D-${n}`,cls:n<=1?'urgent':n<=7?'soon':'later',n}}
 function card(dd,chip,title,sub){return `<div class="card ${dd.cls}"><div class="dd">${dd.label}</div><div class="body"><div class="title">${chip?`<span class="chip">${esc(chip)}</span>`:''}${esc(title)}</div><div class="sub">${esc(sub)}</div></div></div>`}
-const BR=[['rom','로맨티누어','키브젝트 포함'],['cx','챕터엑스',''],['etc','공통·기타','']];
+const BR=[['rom','로맨티누어','키브젝트 포함'],['cx','챕터엑스',''],['etc','기타','']];
 const bOf=x=>x.brand==='cx'?'cx':x.brand==='etc'?'etc':'rom';
 let DATA=null,TAB='all';
 try{TAB=localStorage.getItem('mailDday.tab')||'all'}catch(e){}
@@ -106,12 +117,30 @@ function section(d,key){
 function draw(){
   const d=DATA;if(!d)return;
   const secs=BR.map(([k,n,sub])=>({k,n,sub,...section(d,k)})).filter(x=>!(x.k==='etc'&&x.empty));
-  if(TAB!=='all'&&TAB!=='collab'&&!secs.some(x=>x.k===TAB))TAB='all';
+  if(TAB!=='all'&&TAB!=='collab'&&TAB!=='today'&&!secs.some(x=>x.k===TAB))TAB='all';
   const total=secs.reduce((a,x)=>a+x.count,0);
-  document.getElementById('tabs').innerHTML=`<button data-tab="all" class="${TAB==='all'?'on':''}">전체<small>${total}</small></button>`+secs.map(x=>`<button data-tab="${x.k}" class="${TAB===x.k?'on':''}">${x.n}<small>${x.count}</small></button>`).join('')+`<button data-tab="collab" class="${TAB==='collab'?'on':''}">협업<small>${(d.influencers||[]).length+(d.campaigns||[]).reduce((a,c)=>a+(c.members||[]).length,0)}</small></button>`;
+  const tb=(k,n,c)=>`<button data-tab="${k}" class="${TAB===k?'on':''}">${n}<small>${c}</small></button>`;
+  const cc=(d.influencers||[]).length+(d.campaigns||[]).reduce((a,c)=>a+(c.members||[]).length,0);
+  const tc=tdItems().filter(x=>!x.ok).length;
+  document.getElementById('tabs').innerHTML=tb('all','전체',total+tc)+tb('today','TODAY',tc)+tb('collab','협업',cc)+secs.map(x=>tb(x.k,x.n,x.count)).join('');
+  document.getElementById('today').style.display=(TAB==='all'||TAB==='today')?'':'none';
+  tdRender();
   document.getElementById('collab').style.display=(TAB==='all'||TAB==='collab')?'':'none';
   document.getElementById('brands').innerHTML=secs.filter(x=>TAB==='all'||TAB===x.k).map(x=>`<div class="bh">${x.n}${x.sub?`<small>${x.sub}</small>`:''}</div>${x.html}`).join('');
 }
+const TDL='todo.local.v1',TDO='todo.ok.v1';
+const ls=(k,f)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||f}catch(e){return f}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+function tdItems(){const ok=ls(TDO,{});
+  const a=((DATA&&DATA.today)||[]).map(x=>({...x,local:false})).concat(ls(TDL,[]).map(x=>({...x,local:true})));
+  return a.map(x=>({...x,ok:!!ok[x.id]})).sort((x,y)=>x.ok-y.ok)}
+function tdRender(){const a=tdItems(),bn={rom:'로맨티누어',cx:'챕터엑스',etc:'기타'};
+  document.getElementById('tdl').innerHTML=a.length?a.map(x=>`<div class="card td ${x.ok?'ok':''}"><div class="body"><div class="title">${bn[x.brand]?`<span class="chip">${bn[x.brand]}</span>`:''}${esc(x.title)}</div>${(x.due||x.note)?`<div class="sub">${esc([x.due?fmt(x.due,false)+'까지':'',x.note||''].filter(Boolean).join(' · '))}</div>`:''}</div>${x.local&&x.ok?`<button class="delb" data-del="${esc(x.id)}">삭제</button>`:''}<button class="okb" data-ok="${esc(x.id)}" aria-pressed="${x.ok}">OK</button></div>`).join(''):'<div class="empty">등록된 할 일이 없습니다.</div>'}
+document.getElementById('tdf').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('tdi'),t=i.value.trim();if(!t)return;
+  const a=ls(TDL,[]);a.push({id:'l'+Date.now(),title:t,ts:Date.now()});lsSet(TDL,a);i.value='';draw()});
+document.addEventListener('click',e=>{const o=e.target.closest&&e.target.closest('[data-ok]'),x=e.target.closest&&e.target.closest('[data-del]');
+  if(o){const ok=ls(TDO,{});if(ok[o.dataset.ok])delete ok[o.dataset.ok];else ok[o.dataset.ok]=Date.now();lsSet(TDO,ok);draw()}
+  else if(x){lsSet(TDL,ls(TDL,[]).filter(i=>i.id!==x.dataset.del));const ok=ls(TDO,{});delete ok[x.dataset.del];lsSet(TDO,ok);draw()}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tab]');if(!b)return;TAB=b.dataset.tab;try{localStorage.setItem('mailDday.tab',TAB)}catch(_){ }draw()});
 function render(d){
   DATA=d;
