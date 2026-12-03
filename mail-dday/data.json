@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T17:50:00+09:00",
+ "updated": "2026-12-03T18:00:00+09:00",
  "replies": [
   {
    "brand": "rom",
@@ -16,6 +16,13 @@
    "note": "쿠폰은 어드민 신청, 시그니처 특가는 메일·슬랙 회신 · 약정서 체결 필수"
   },
   {
+   "brand": "cx",
+   "platform": "브랜더진",
+   "title": "NEW GOGGLES DROP 캠페인 모집 마감",
+   "due": "2026-12-03T23:59:00+09:00",
+   "note": "지원 21명 · 선정 3명 · 추가 선정은 마감 전까지"
+  },
+  {
    "brand": "rom",
    "platform": "EQL",
    "title": "12월 주말 쇼핑 3주차 취합",
@@ -30,18 +37,18 @@
    "note": "엑셀 회신"
   },
   {
+   "brand": "cx",
+   "platform": "브랜더진",
+   "title": "26FW NEW CAMPAIGNE 선정 마감",
+   "due": "2026-12-04T19:30:00+09:00",
+   "note": "지원 78명 · 선정 2명 · 마감 시각은 화면의 남은 시간 기준 추정"
+  },
+  {
    "brand": "rom",
    "platform": "브랜더진",
    "title": "26FW NEW DROP 캠페인 모집 마감",
    "due": "2026-12-04T23:59:00+09:00",
    "note": "지원 46명 · 선정 4명 · 추가 선정은 마감 전까지"
-  },
-  {
-   "brand": "cx",
-   "platform": "브랜더진",
-   "title": "캠페인 모집 완료일",
-   "due": "2026-12-05T23:59:00+09:00",
-   "note": "모집 완료 후 참여자 확인"
   },
   {
    "brand": "rom",
@@ -503,13 +510,49 @@
    ]
   },
   {
-   "id": "camp-brandazine-cx",
+   "id": "camp-brandazine-cx-goggles",
    "brand": "cx",
-   "name": "브랜더진 캠페인",
+   "name": "브랜더진 NEW GOGGLES DROP (고글)",
    "channel": "브랜더진 (협업 플랫폼)",
-   "product": "모집 중",
-   "shipped": "12/5(토) 모집 완료 예정 · 이후 참여자 확정",
-   "members": []
+   "product": "HALO-X 헤일로 엑스 고글",
+   "shipped": "3명 선정 · 전원 출고 완료",
+   "members": [
+    {
+     "id": "giljaewoon",
+     "color": "변색 클리어 그레이",
+     "due": "2026-12-17"
+    },
+    {
+     "id": "gusaguchi",
+     "color": "변색 클리어 그레이",
+     "due": "2026-12-17"
+    },
+    {
+     "id": "_seuhow",
+     "color": "블랙",
+     "due": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": "camp-brandazine-cx-26fw",
+   "brand": "cx",
+   "name": "브랜더진 26FW NEW CAMPAIGNE (후디)",
+   "channel": "브랜더진 (협업 플랫폼)",
+   "product": "그리드 텍스처 트레킹 후디",
+   "shipped": "2명 선정 · 전원 출고 완료",
+   "members": [
+    {
+     "id": "soobibig",
+     "color": "그레이",
+     "due": "2026-12-17"
+    },
+    {
+     "id": "swanstrawberry",
+     "color": "브라운",
+     "due": "2026-12-17"
+    }
+   ]
   }
  ],
  "today": []
