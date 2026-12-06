@@ -1,5 +1,5 @@
 {
- "exportedAt": "2026-12-06T15:48:03+09:00",
+ "exportedAt": "2026-12-06T16:18:22+09:00",
  "source": "github (source of truth)",
  "count": 56,
  "events": [
@@ -1686,6 +1686,30 @@
     "의류": 29
    },
    "updatedAt": "2026-12-04T13:49:39+09:00"
+  }
+ ],
+ "ads": [
+  {
+   "id": "musinsa-ad-26fw-new",
+   "platform": "무신사",
+   "name": "26FW 신제품",
+   "items": "28건",
+   "budget": "일 10,000원",
+   "start": "2026-12-06",
+   "end": null,
+   "memo": "",
+   "updatedAt": "2026-12-06T16:18:22+09:00"
+  },
+  {
+   "id": "musinsa-ad-26h2-top30",
+   "platform": "무신사",
+   "name": "26하반기 TOP 30 · 연말 결산 빅세일",
+   "items": "30건",
+   "budget": "일 15,000원",
+   "start": "2026-12-07",
+   "end": null,
+   "memo": "",
+   "updatedAt": "2026-12-06T16:18:22+09:00"
   }
  ]
 }
