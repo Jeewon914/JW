@@ -25,7 +25,7 @@ img{max-width:100%}
 :root{
   --bg:#f6f5f1; --surface:#ffffff; --fg:#1b1d21; --muted:#6b6f78; --line:#dcdad3; --line-strong:#b9b6ac;
   --today:#e3a21a; --today-bg:#fff3d6; --soft:#efede7; --warn:#b4541c; --good:#1f7a4d; --danger:#b3261e;
-  --p-29cm:#2b2b2b; --p-musinsa:#1f3a93; --p-kream:#0f8a5f; --p-wconcept:#7a3fb3; --p-eql:#e2572b; --p-zigzag:#d6336c; --p-own:#b8860b; --p-etc:#7d8590;
+  --p-29cm:#2b2b2b; --p-musinsa:#1f3a93; --p-kream:#0f8a5f; --p-wconcept:#7a3fb3; --p-eql:#e2572b; --p-zigzag:#d6336c; --p-own:#b8860b; --p-lotteon:#c0392b; --p-etc:#7d8590;
   --bar-fg:#ffffff;
   --font-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
@@ -34,14 +34,14 @@ img{max-width:100%}
   :root:not([data-theme="light"]){
     --bg:#15171b; --surface:#1e2127; --fg:#ecebe6; --muted:#9a9ea8; --line:#30343c; --line-strong:#4a4f59;
     --today:#e3a21a; --today-bg:#3a2f14; --soft:#272b33; --warn:#f0a06c; --good:#5fcf95; --danger:#f28b82;
-    --p-29cm:#c9c9c9; --p-musinsa:#5b7be6; --p-kream:#2fb384; --p-wconcept:#a877dd; --p-eql:#ef7a52; --p-zigzag:#f06a9a; --p-own:#e0b84a; --p-etc:#8b93a0;
+    --p-29cm:#c9c9c9; --p-musinsa:#5b7be6; --p-kream:#2fb384; --p-wconcept:#a877dd; --p-eql:#ef7a52; --p-zigzag:#f06a9a; --p-own:#e0b84a; --p-lotteon:#e8655a; --p-etc:#8b93a0;
     --bar-fg:#101216; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#15171b; --surface:#1e2127; --fg:#ecebe6; --muted:#9a9ea8; --line:#30343c; --line-strong:#4a4f59;
   --today:#e3a21a; --today-bg:#3a2f14; --soft:#272b33; --warn:#f0a06c; --good:#5fcf95; --danger:#f28b82;
-  --p-29cm:#c9c9c9; --p-musinsa:#5b7be6; --p-kream:#2fb384; --p-wconcept:#a877dd; --p-eql:#ef7a52; --p-zigzag:#f06a9a; --p-own:#e0b84a; --p-etc:#8b93a0;
+  --p-29cm:#c9c9c9; --p-musinsa:#5b7be6; --p-kream:#2fb384; --p-wconcept:#a877dd; --p-eql:#ef7a52; --p-zigzag:#f06a9a; --p-own:#e0b84a; --p-lotteon:#e8655a; --p-etc:#8b93a0;
   --bar-fg:#101216; color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -281,7 +281,7 @@ input[type=checkbox]{width:auto}
 
 <script>
 (function(){
-  var PLATS=[["29CM","var(--p-29cm)"],["무신사","var(--p-musinsa)"],["KREAM","var(--p-kream)"],["W컨셉","var(--p-wconcept)"],["EQL","var(--p-eql)"],["지그재그","var(--p-zigzag)"],["공식몰","var(--p-own)"],["기타","var(--p-etc)"]];
+  var PLATS=[["29CM","var(--p-29cm)"],["무신사","var(--p-musinsa)"],["KREAM","var(--p-kream)"],["W컨셉","var(--p-wconcept)"],["EQL","var(--p-eql)"],["지그재그","var(--p-zigzag)"],["공식몰","var(--p-own)"],["롯데온","var(--p-lotteon)"],["기타","var(--p-etc)"]];
   var PC={}; PLATS.forEach(function(p){PC[p[0]]=p[1];});
   function pc(p){ return PC[p]||PC["기타"]; }
   var $=function(id){return document.getElementById(id);};
