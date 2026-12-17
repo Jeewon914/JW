@@ -11,3 +11,9 @@
 `id, platform, name, start, end, kind(main|spot), confirmed, cond, coupon, couponNote, cats{표시용 카테고리: 할인율}, best{상의·하의·아우터·가방·고글·잡화: 체감 할인율 %}, memo, verified(실측일), verifiedNote, updatedAt`
 
 공개 저장소이므로 원가·재고·매출 수치는 넣지 않습니다.
+
+## 실측용 브랜드 페이지
+- 무신사: https://www.musinsa.com/brand/chapterx?gf=A
+- 29CM: https://www.29cm.co.kr/store/brand/91577?brandId=91577&page=1
+- 에이블리: https://mobile.a-bly.com/markets/105679
+- 롯데온: https://www.lotteon.com/p/display/seller/sellerShop/SLO1000000222561
